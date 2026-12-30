@@ -1,0 +1,250 @@
+body.mapa-demo {
+  --topbar-h: 66px;
+}
+
+.mapa-demo #app {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "topbar" "main";
+}
+
+.mapa-demo .topbar {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid #199e91;
+}
+
+.mapa-demo :is(#sidebar, #btnHamburguesa, .topbar__titulo span, .topbar-control, #btnServiciosEspeciales, #badgeTotal) {
+  display: none !important;
+}
+
+.mapa-demo .topbar__acciones {
+  width: auto;
+  flex: 0 0 auto;
+}
+
+.mapa-demo #avisoDemo {
+  min-height: 0;
+  background: var(--surface-muted);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+}
+
+#abrirCentrosContratados {
+  min-height: 42px;
+  padding: 0 13px;
+  border: 1px solid #79cec4;
+  border-radius: 9px;
+  background: #0b5c56;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pin-contratado span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid #fff;
+  box-sizing: border-box;
+  border-radius: 50% 50% 50% 3px;
+  transform: rotate(-45deg);
+  background: #08786e;
+  color: #fff;
+  box-shadow: 0 2px 8px #12364d88;
+}
+
+.pin-contratado b {
+  transform: rotate(45deg);
+  font-size: 23px;
+  line-height: 1;
+}
+
+.pin-contratado:focus-visible span {
+  outline: 3px solid #163753;
+  outline-offset: 3px;
+}
+
+.contratados-dialogo {
+  box-sizing: border-box;
+  width: min(760px, calc(100vw - 28px));
+  max-height: min(84vh, 820px);
+  max-height: min(84dvh, 820px);
+  padding: 0;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  box-shadow: 0 24px 80px #041a2c66;
+}
+
+.contratados-dialogo[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.contratados-dialogo::backdrop {
+  background: #071c30b8;
+}
+
+.contratados-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  padding: clamp(18px, 4vw, 32px);
+  background: linear-gradient(125deg, #0c2944, #114d56);
+  color: #f5fbff;
+  flex: none;
+}
+
+.contratados-cabecera h2 {
+  color: inherit;
+  font-size: clamp(1.32rem, 3.8vw, 2rem);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.contratados-cabecera p {
+  margin: 10px 0 0;
+  color: #d3edea;
+  line-height: 1.4;
+}
+
+#fichaCentroZona {
+  display: inline-block;
+  margin: 0 0 10px;
+  color: #aee9df;
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+
+.contratados-cabecera button {
+  flex: none;
+  min-width: 42px;
+  min-height: 42px;
+  border: 1px solid #b2dcd899;
+  border-radius: 10px;
+  background: #ffffff16;
+  color: inherit;
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.contratados-contenido {
+  min-height: 0;
+  padding: clamp(15px, 3vw, 28px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.contratados-contenido h3 {
+  margin: 0 0 12px;
+  color: var(--text-heading);
+  font-size: 1.06rem;
+}
+
+.contratados-servicios {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+.contratados-servicios th,
+.contratados-servicios td {
+  padding: 9px 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.contratados-servicios thead th {
+  background: var(--surface-muted);
+  color: var(--text-heading);
+  font-weight: 750;
+}
+
+.contratados-servicios thead th:last-child {
+  width: 36%;
+}
+
+.contratados-servicios .contratados-categoria {
+  background: var(--surface-muted);
+  color: var(--text-heading);
+  font-size: .76rem;
+  font-weight: 750;
+  border-top: 1px solid var(--border);
+}
+
+.contratados-servicios td {
+  border-top: 1px solid var(--border);
+}
+
+.contratados-servicios td:first-child {
+  font-weight: 650;
+}
+
+.contratados-servicios td:last-child {
+  color: var(--text-muted);
+}
+
+.contratados-fuente {
+  margin: 14px 0 0;
+  color: var(--text-muted);
+  font-size: .8rem;
+  line-height: 1.4;
+}
+
+.contratados-fuente a {
+  color: var(--text-heading);
+  text-underline-offset: 3px;
+}
+
+#listaCentrosContratados section + section {
+  margin-top: 22px;
+}
+
+#listaCentrosContratados button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 6px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-muted);
+  color: var(--text-heading);
+  text-align: left;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+#listaCentrosContratados small {
+  color: var(--text-muted);
+  text-align: right;
+  font-weight: 400;
+}
+
+@media (max-width: 600px) {
+  body.mapa-demo { --topbar-h: 56px; }
+  .mapa-demo .topbar { padding: 6px 10px; gap: 8px; }
+  .mapa-demo .topbar__marca { flex: 1 1 auto; min-width: 0; }
+  .contratados-dialogo { border-radius: 15px; }
+  .contratados-servicios { font-size: .89rem; }
+  .contratados-servicios th, .contratados-servicios td { padding: 8px 9px; }
+}
